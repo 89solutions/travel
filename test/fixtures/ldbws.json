@@ -1,0 +1,28 @@
+{
+  "generatedAt": "2026-07-14T23:40:12.000+01:00",
+  "locationName": "Stevenage",
+  "crs": "SVG",
+  "trainServices": [
+    {
+      "std": "23:52", "etd": "On time", "platform": "4", "operator": "Great Northern", "serviceType": "train",
+      "destination": [{ "locationName": "London Kings Cross", "crs": "KGX" }],
+      "subsequentCallingPoints": [{ "callingPoint": [
+        { "locationName": "Knebworth", "crs": "KBW", "st": "23:57", "et": "On time" },
+        { "locationName": "Finsbury Park", "crs": "FPK", "st": "00:20", "et": "00:22" },
+        { "locationName": "London Kings Cross", "crs": "KGX", "st": "00:27", "et": "On time" }
+      ]}]
+    },
+    {
+      "std": "23:45", "etd": "23:58", "platform": "1", "operator": "LNER", "serviceType": "train",
+      "destination": [{ "locationName": "Peterborough", "crs": "PBO" }],
+      "subsequentCallingPoints": [{ "callingPoint": [
+        { "locationName": "Peterborough", "crs": "PBO", "st": "00:15", "et": "00:28" }
+      ]}]
+    },
+    {
+      "std": "00:05", "etd": "Cancelled", "isCancelled": true, "operator": "Thameslink",
+      "destination": [{ "locationName": "Cambridge", "crs": "CBG" }], "subsequentCallingPoints": []
+    },
+    { "std": "00:30", "etd": "Delayed", "operator": "Great Northern", "destination": [{ "locationName": "Hitchin", "crs": "HIT" }] }
+  ]
+}

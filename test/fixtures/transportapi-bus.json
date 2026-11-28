@@ -1,0 +1,8 @@
+{
+  "atcocode": "1000000001",
+  "name": "Bus Station (Stand 3)",
+  "departures": { "all": [
+    { "line": "100", "line_name": "100", "direction": "Hitchin", "operator_name": "Arriva", "date": "2026-01-10", "aimed_departure_time": "09:15", "expected_departure_date": "2026-01-10", "expected_departure_time": "09:19" },
+    { "line": "SB5", "line_name": "SB5", "direction": "Lister Hospital", "operator_name": "Stagecoach", "date": "2026-01-10", "aimed_departure_time": "09:05", "expected_departure_date": null, "expected_departure_time": null }
+  ]}
+}
