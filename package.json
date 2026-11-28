@@ -1,0 +1,13 @@
+{
+  "name": "travel",
+  "version": "0.1.0",
+  "description": "Find where you can get to next by train or bus from where you are standing.",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "demo": "DEMO_MODE=1 node server.js",
+    "test": "node --test \"test/*.test.js\""
+  }
+}

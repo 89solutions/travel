@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b3d5c">
+  <title>Where next? Nearby trains and buses</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Where next?</h1>
+    <p class="tagline">Places you can get to from here, soonest first.</p>
+    <div class="locate">
+      <button id="locate" class="primary" type="button">Use my location</button>
+      <form id="search" class="search" autocomplete="off">
+        <label class="sr-only" for="q">Postcode or town</label>
+        <input id="q" name="q" type="search" placeholder="or enter a postcode / town" enterkeyhint="search">
+        <button type="submit">Go</button>
+      </form>
+    </div>
+    <p id="where" class="where" aria-live="polite"></p>
+  </header>
+
+  <main>
+    <div id="warnings" class="warnings" role="status" hidden></div>
+
+    <nav class="controls" aria-label="View options">
+      <div class="tabs" role="tablist">
+        <button role="tab" id="tab-dest" aria-selected="true" data-view="destinations">Destinations</button>
+        <button role="tab" id="tab-boards" aria-selected="false" data-view="boards">Departure boards</button>
+      </div>
+      <div class="filters">
+        <div class="modes" role="group" aria-label="Mode">
+          <button data-mode="all" aria-pressed="true">All</button>
+          <button data-mode="rail" aria-pressed="false">🚆 Train</button>
+          <button data-mode="bus" aria-pressed="false">🚌 Bus</button>
+        </div>
+        <input id="filter" type="search" placeholder="Filter places" aria-label="Filter destinations">
+      </div>
+    </nav>
+
+    <section id="destinations" aria-label="Destinations"></section>
+    <section id="boards" aria-label="Departure boards" hidden></section>
+
+    <p id="empty" class="empty" hidden></p>
+  </main>
+
+  <footer>
+    <p id="status"></p>
+    <p class="small">
+      <label><input id="demo" type="checkbox"> Demo data</label>
+      · Stops from © OpenStreetMap contributors · Train times from National Rail Enquiries · Bus times from TransportAPI and TfL
+    </p>
+  </footer>
+
+  <template id="dest-tpl">
+    <article class="dest">
+      <details>
+        <summary>
+          <div class="dest-main">
+            <span class="mode-icon" aria-hidden="true"></span>
+            <div class="dest-text">
+              <h2 class="dest-name"></h2>
+              <p class="dest-meta"></p>
+            </div>
+            <div class="due"><span class="due-mins"></span><span class="due-clock"></span></div>
+          </div>
+          <p class="dest-flags"></p>
+        </summary>
+        <ol class="options"></ol>
+      </details>
+    </article>
+  </template>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

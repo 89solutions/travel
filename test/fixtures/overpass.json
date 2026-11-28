@@ -1,0 +1,9 @@
+{
+  "elements": [
+    { "type": "node", "id": 1, "lat": 51.9017, "lon": -0.2070, "tags": { "railway": "station", "name": "Stevenage", "ref:crs": "SVG" } },
+    { "type": "way", "id": 2, "center": { "lat": 51.9018, "lon": -0.2071 }, "tags": { "public_transport": "station", "name": "Stevenage", "ref:crs": "SVG" } },
+    { "type": "node", "id": 3, "lat": 51.9030, "lon": -0.2020, "tags": { "highway": "bus_stop", "name": "Bus Station", "naptan:AtcoCode": "1000000001", "naptan:Indicator": "Stand 3", "naptan:Bearing": "N" } },
+    { "type": "node", "id": 4, "lat": 51.9030, "lon": -0.2020, "tags": { "public_transport": "platform", "bus": "yes", "name": "Bus Station", "naptan:AtcoCode": "1000000001" } },
+    { "type": "node", "id": 5, "lat": 51.9050, "lon": -0.2000, "tags": { "highway": "bus_stop", "name": "Unknown stop" } }
+  ]
+}
