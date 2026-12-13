@@ -27,6 +27,14 @@ Browsers only give websites your location over HTTPS (or on `localhost`), so
 to use it from your phone, deploy it behind HTTPS (any Node host works, such as
 Render, Railway, Fly.io) or use a tunnel such as `cloudflared` or `ngrok`.
 
+### Troubleshooting
+
+**"Unexpected token '<'" or "The app's server isn't answering"**: the page was
+loaded without the Node server behind it. The `public/` folder can't run on its
+own (opened as a file, VS Code Live Server, GitHub Pages, Netlify and similar),
+because the API keys and the `/api/...` routes live in `server.js`. Run
+`npm start` and open the address it prints, or deploy to a host that runs Node.
+
 ## Data sources and the API keys you need
 
 | What | Source | Key needed? | Env var |
