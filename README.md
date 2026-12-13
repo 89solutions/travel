@@ -27,6 +27,27 @@ Browsers only give websites your location over HTTPS (or on `localhost`), so
 to use it from your phone, deploy it behind HTTPS (any Node host works, such as
 Render, Railway, Fly.io) or use a tunnel such as `cloudflared` or `ngrok`.
 
+### Hosting under a sub-path (e.g. `https://example.com/travel/`)
+
+The page calls the API relative to its own folder, so `https://example.com/travel/`
+requests `https://example.com/travel/api/departures`. Point your web server's
+`/travel/` path at the Node app (`npm start`). If the proxy passes the
+`/travel` prefix through unchanged, set `BASE_PATH=/travel` in `.env`. For example, in nginx:
+
+```nginx
+location /travel/ {
+    proxy_pass http://127.0.0.1:3000/;   # trailing slash strips /travel, so no BASE_PATH needed
+}
+```
+
+### Troubleshooting
+
+**"Unexpected token '<'" or "The app's server isn't answering"**: the page was
+loaded without the Node server behind it. The `public/` folder can't run on its
+own (opened as a file, VS Code Live Server, GitHub Pages, Netlify and similar),
+because the API keys and the `/api/...` routes live in `server.js`. Run
+`npm start` and open the address it prints, or deploy to a host that runs Node.
+
 ## Data sources and the API keys you need
 
 | What | Source | Key needed? | Env var |
@@ -74,7 +95,7 @@ browser ──(lat, lon)──▶ server.js ──▶ lib/nearby.js       OpenSt
 - `GET /api/geocode?q=…` turns a postcode or town into coordinates.
 - `GET /api/config` says which live sources are configured.
 
-Settings: `PORT` (3000), `SEARCH_RADIUS_METRES` for bus stops (600),
+Settings: `PORT` (3000), `BASE_PATH` (see above), `SEARCH_RADIUS_METRES` for bus stops (600),
 `STATION_RADIUS_METRES` for stations (2000), `DEMO_MODE=1`.
 
 Walking time is estimated from straight-line distance, so a departure is

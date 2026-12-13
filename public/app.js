@@ -23,6 +23,34 @@ const dueLabel = (iso) => {
 const icon = (mode) => (mode === 'rail' ? '🚆' : '🚌');
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
+// ---------- API ----------
+
+const NO_SERVER =
+  'The app’s server isn’t answering. Start it with “npm start” and open the address it prints (e.g. http://localhost:3000). ' +
+  'Opening public/index.html directly, or hosting the public folder on its own (Live Server, GitHub Pages, Netlify), won’t work.';
+
+/** GET a JSON API route, turning HTML error pages and network failures into readable errors. */
+// Resolve API routes next to app.js, so the app works under a sub-path
+// such as https://example.com/travel/ as well as at the site root.
+const API_BASE = new URL('./', import.meta.url);
+
+async function api(path) {
+  let res;
+  try {
+    res = await fetch(new URL(path.replace(/^\//, ''), API_BASE), { headers: { accept: 'application/json' } });
+  } catch {
+    throw new Error(location.protocol === 'file:' ? NO_SERVER : 'Network error. Check your connection and try again.');
+  }
+  const type = res.headers.get('content-type') ?? '';
+  if (!type.includes('json')) {
+    if (res.status === 404 || res.ok) throw new Error(NO_SERVER);
+    throw new Error(`The server or a proxy in front of it returned an HTTP ${res.status} page instead of data. Try again in a moment.`);
+  }
+  const body = await res.json();
+  if (!res.ok) throw new Error(body.error || `HTTP ${res.status}`);
+  return body;
+}
+
 // ---------- location ----------
 
 function locate() {
@@ -54,9 +82,7 @@ function locate() {
 async function searchPlace(q) {
   setWhere(`Looking up “${q}”…`);
   try {
-    const res = await fetch(`/api/geocode?q=${encodeURIComponent(q)}`);
-    const body = await res.json();
-    if (!res.ok) throw new Error(body.error || 'Not found');
+    const body = await api(`/api/geocode?q=${encodeURIComponent(q)}`);
     state.coords = { lat: body.lat, lon: body.lon, label: body.label };
     load();
   } catch (err) {
@@ -76,9 +102,7 @@ async function load() {
   try {
     const q = new URLSearchParams({ lat: lat.toFixed(5), lon: lon.toFixed(5) });
     if (state.demo) q.set('demo', '1');
-    const res = await fetch(`/api/departures?${q}`);
-    const body = await res.json();
-    if (!res.ok) throw new Error(body.error || `HTTP ${res.status}`);
+    const body = await api(`/api/departures?${q}`);
     state.data = body;
     setWhere(`Near ${label} · updated ${fmtClock(body.generatedAt)}${body.demo ? ' · demo data' : ''}`);
   } catch (err) {
@@ -212,12 +236,17 @@ $('#demo').addEventListener('change', (e) => {
 setInterval(() => state.data && render(), 20_000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && state.coords) load(); });
 
-fetch('/api/config').then((r) => r.json()).then((c) => {
+api('/api/config').then((c) => {
   if (c.demo) { state.demo = true; $('#demo').checked = true; }
   $('#status').textContent = c.demo
     ? 'Running in demo mode with sample data.'
     : `Live trains: ${c.trains ?? 'not configured'} · Live buses: ${c.buses}`;
-}).catch(() => {});
+}).catch((err) => {
+  // Say so up front rather than after the user taps "Use my location".
+  const w = $('#warnings');
+  w.hidden = false;
+  w.textContent = err.message;
+});
 
 render();
 if (state.demo) { state.coords = { lat: 51.5308, lon: -0.1238, label: 'a demo location' }; load(); }

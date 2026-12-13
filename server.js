@@ -33,9 +33,18 @@ async function serveStatic(res, pathname) {
   }
 }
 
-export function createServer(cfg = loadConfig()) {
+// When a proxy forwards https://example.com/travel/... without removing
+// "/travel", set BASE_PATH=/travel so routes still match.
+function stripBasePath(pathname, basePath) {
+  const base = (basePath ?? '').replace(/\/+$/, '');
+  if (base && (pathname === base || pathname.startsWith(`${base}/`))) return pathname.slice(base.length) || '/';
+  return pathname;
+}
+
+export function createServer(cfg = loadConfig(), { basePath = process.env.BASE_PATH } = {}) {
   return http.createServer(async (req, res) => {
     const url = new URL(req.url, 'http://localhost');
+    url.pathname = stripBasePath(url.pathname, basePath);
     try {
       if (url.pathname === '/api/config') {
         return sendJson(res, 200, capabilities(cfg));
