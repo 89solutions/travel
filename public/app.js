@@ -30,10 +30,14 @@ const NO_SERVER =
   'Opening public/index.html directly, or hosting the public folder on its own (Live Server, GitHub Pages, Netlify), won’t work.';
 
 /** GET a JSON API route, turning HTML error pages and network failures into readable errors. */
+// Resolve API routes next to app.js, so the app works under a sub-path
+// such as https://example.com/travel/ as well as at the site root.
+const API_BASE = new URL('./', import.meta.url);
+
 async function api(path) {
   let res;
   try {
-    res = await fetch(path, { headers: { accept: 'application/json' } });
+    res = await fetch(new URL(path.replace(/^\//, ''), API_BASE), { headers: { accept: 'application/json' } });
   } catch {
     throw new Error(location.protocol === 'file:' ? NO_SERVER : 'Network error. Check your connection and try again.');
   }
